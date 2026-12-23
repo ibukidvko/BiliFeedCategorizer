@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分类设置 · B站动态页面分类</title>
+  <link rel="icon" href="assets/icon32.png">
+  <link rel="stylesheet" href="cards.css">
+  <link rel="stylesheet" href="options.css">
+  <script defer src="rules.js"></script>
+  <script defer src="appearance.js"></script>
+  <script defer src="colors.js"></script>
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar-inner">
+      <div class="brand"><img src="assets/avatar.webp" width="36" height="36" alt="">B站动态页面分类</div>
+      <div class="actions">
+        <span role="status" id="status">正在读取…</span>
+        <button id="import" data-icon="upload">导入</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button id="export" data-icon="download">导出</button>
+        <button id="save" class="primary" data-icon="check" disabled>保存设置</button>
+        <button type="button" id="preferences" title="设置" aria-label="设置" aria-haspopup="dialog" aria-controls="settings-dialog" data-icon="gear"></button>
+      </div>
+    </div>
+  </header>
+  <div id="message" role="alert" hidden></div>
+  <main>
+    <aside class="sidebar">
+      <div class="panel type-panel">
+        <div class="heading"><h2>动态类型</h2><button id="add" class="subtle" data-icon="plus">新建</button></div>
+        <div id="categories"></div>
+      </div>
+      <p>优先级从上到下，可拖动修改</p>
+    </aside>
+    <section class="editor" id="editor" hidden>
+      <div class="panel editor-panel">
+        <div class="title-row">
+          <div class="name-field">
+            <span id="name-measure" aria-hidden="true"></span>
+            <input id="name" size="1" maxlength="50" placeholder="输入类型名称" aria-label="类型名称">
+            <label for="name" data-icon="pencil" title="重命名"></label>
+          </div>
+          <button id="remove" class="icon danger" aria-label="删除类型" title="删除类型" data-icon="trash"></button>
+        </div>
+        <div class="rules-panel">
+          <div class="heading">
+            <h2>匹配规则</h2>
+            <button class="subtle" id="add-rule" data-icon="plus">添加规则</button>
+          </div>
+          <ol id="rules"></ol>
+        </div>
+      </div>
+      <div class="help">
+        <p>满足任意一条规则可被归类，先算“且”再算“或”</p>
+        <p>UP主名字请完整填写（UP主如果改名则需要重新手动填写）</p>
+      </div>
+    </section>
+    <aside class="design panel" id="design" hidden>
+      <h2 id="appearance-title"></h2>
+      <p id="hidden-preview" hidden>已开启完全隐藏，动态页不会显示这张卡片或折叠条。</p>
+      <div class="preview">
+        <div class="bili-dyn-list__item">
+          <div class="bili-dyn-item" id="sample">
+            <div class="bili-dyn-item__main">
+              <header class="author">
+                <img class="avatar" src="assets/avatar.webp" width="42" height="42" alt="">
+                <div><b>示例 UP 主</b><small>20分钟前 · 发布了动态</small></div>
+              </header>
+              <div class="sample-post">
+                <strong>这是动态的标题</strong>
+                <p>这是动态的正文，阿斯顿法国红酒快乐</p>
+                <img class="post-image" src="assets/sunset.webp" width="228" height="128" alt="夕阳下的海边小镇">
+              </div>
+              <footer class="sample-actions" aria-hidden="true">
+                <span data-icon="share">转发</span>
+                <span data-icon="comment">评论</span>
+                <span data-icon="like">点赞</span>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="heading mode">
+        <label for="mode">显示方式</label>
+        <select id="mode"><option value="normal">正常展示</option><option value="fold">隐藏折叠</option></select>
+      </div>
+      <div id="styles"></div>
+    </aside>
+    <section class="panel empty" id="empty" hidden>
+      <h2>还没有类型</h2><p>新建一个类型，设置需要匹配的动态。</p>
+      <button id="first" class="primary" data-icon="plus">新建类型</button>
+    </section>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog">
+      <div class="heading">
+        <h2 id="settings-title">设置</h2>
+        <button class="icon" aria-label="关闭设置" data-icon="close" autofocus></button>
+      </div>
+      <div class="setting">
+        <label for="retain-filter">刷新后保留动态筛选</label>
+        <input id="retain-filter" type="checkbox" role="switch" disabled>
+      </div>
+      <div class="setting">
+        <label for="hide-folded">隐藏折叠改为完全隐藏</label>
+        <input id="hide-folded" type="checkbox" role="switch" disabled>
+      </div>
+      <p id="preference-error" role="alert" hidden>设置保存失败，请重试。</p>
+      <div class="setting feedback">
+        <span>问题反馈、功能建议</span>
+        <a href="https://space.bilibili.com/500400048" target="_blank" rel="noopener noreferrer" data-icon="external" aria-label="前往 B 站个人空间反馈（新标签页打开）">前往反馈</a>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-message"></p>
+      <div class="actions">
+        <button value="cancel" autofocus>取消</button>
+        <button value="ok" id="accept" class="primary">确定</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

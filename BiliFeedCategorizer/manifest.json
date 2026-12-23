@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "B站动态页面分类",
+  "version": "1.0",
+  "description": "按动态类型，自定义卡片外观，以及进行筛选展示",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "B站动态页面分类",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "24": "assets/icon24.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://t.bilibili.com/*"
+      ],
+      "css": [
+        "cards.css"
+      ],
+      "js": [
+        "rules.js",
+        "inspect.js",
+        "appearance.js",
+        "filter.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "24": "assets/icon24.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "64": "assets/icon64.png",
+    "128": "assets/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

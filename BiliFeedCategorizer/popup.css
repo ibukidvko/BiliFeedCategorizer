@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  padding: 18px;
+  width: 190px;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #18191c;
+  background: white;
+}
+header, button { display: flex; align-items: center; justify-content: center; }
+header { gap: 12px; margin-bottom: 16px; }
+img { border-radius: 11px; }
+h1 { margin: 0; font-size: 17px; font-weight: 600; }
+button {
+  gap: 6px;
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 500;
+  background: #00aeec;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #40c5f1; }
+button:active { background: #009dd6; }
+button:focus-visible { outline: 2px solid #008ac1; outline-offset: 2px; }
